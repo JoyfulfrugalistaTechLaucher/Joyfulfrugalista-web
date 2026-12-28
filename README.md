@@ -7,6 +7,8 @@ People in Australia are struggling with the cost of living, with 6.9 million peo
 
 ## Set up for development
 
+Use Node.js 24.12 or later.
+
 Download ``.env.local`` file and place in the project root file, you need to set up these environment variable to access the Firebase:
 ```env
 NEXT_PUBLIC_FIREBASE_API_KEY=
@@ -21,8 +23,8 @@ NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=
 
 Then run the following command to start local dev:
 ```
-npm install
-npx next
+npm ci
+npm run dev
 ```
 
 Then in your browser, visit `localhost:3000` or `127.0.0.1:3000`
@@ -30,7 +32,8 @@ Then in your browser, visit `localhost:3000` or `127.0.0.1:3000`
 ## Build
 Before pushing your updates, run the following command to make sure it builds:
 ```shell
-npx next build
+npm run lint
+npm run build
 ```
 ## Deploy
 This project uses [github actions](.github/workflows/vercel.yml). Each commit and pull request on the `main` and `dev` branches will trigger the building of the website and its deployment to a vercel instance.

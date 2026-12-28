@@ -1,9 +1,4 @@
-/* tailwind */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* custom modules */
+@import './tailwind.css';
 @import './goal.css';
 @import './ledger.css';
 @import './avatar.css';
