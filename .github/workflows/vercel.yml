@@ -13,28 +13,29 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      VERCEL_VERSION: '69.10.0'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '18'  
+          node-version: '24'
 
       - name: Install dependencies
         run: npm ci
 
       - name: Pull Vercel environment variables
-        run: |
-          npx vercel pull --yes --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes "vercel@$VERCEL_VERSION" pull --yes --environment=production --token="$VERCEL_TOKEN"
         env:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
       - name: Build project with Vercel
-        run: npx vercel build
+        run: npx --yes "vercel@$VERCEL_VERSION" build --prod
         env:
           NODE_ENV: production
           NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
@@ -47,14 +48,10 @@ jobs:
           NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: ${{ secrets.FIREBASE_MEASUREMENT_ID }}          
 
       - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25.2.0
+        uses: amondnet/vercel-action@de09aeac2ace6599ec9b11ef87558759a496bac4 # v42.3.0
         with:
-          vercel-cli: vercel
-          vercel-version: 37.1.1
+          vercel-version: ${{ env.VERCEL_VERSION }}
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: --prod
-        env:
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-args: --prod --prebuilt
